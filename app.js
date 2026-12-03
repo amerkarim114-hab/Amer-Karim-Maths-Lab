@@ -261,7 +261,7 @@
   // ---------- init ----------
   let saved = null; try { saved = localStorage.getItem('akml-theme'); } catch (e) { }
   const q = new URLSearchParams(location.search).get('theme');
-  setTheme(q || saved || 'blueprint');
+  setTheme(q || saved || 'notebook');
   runBinom(); runCompound(); buildSc();
   window.scrollTo(0, 0); window.addEventListener('load', () => setTimeout(() => window.scrollTo(0, 0), 0));
   const h0 = location.hash.slice(1); show(document.getElementById(h0) && document.getElementById(h0).classList.contains('tab') ? h0 : 'map');
