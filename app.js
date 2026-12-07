@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const f4 = v => String(+Number(v).toFixed(4));
+  const sg = v => (v < 0 ? ' − ' + f4(-v) : ' + ' + f4(v));
   const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const steps = arr => '<ol>' + arr.map(s => '<li dir="auto">' + esc(s) + '</li>').join('') + '</ol>';
   const redraws = {};
@@ -106,7 +107,7 @@
     cp.forEach(p => { if (p.y >= ymin && p.y <= ymax) { dot(x, X(p.x), Y(p.y), css('--c3'), 6); text(x, (p.kind === 'max' ? 'عظمى ' : p.kind === 'min' ? 'صغرى ' : 'حرجة ') + '(' + f4(p.x) + ', ' + f4(p.y) + ')', X(p.x) + 8, Y(p.y) - 8, css('--c3'), 13); } });
     x.textAlign = 'right'; text(x, 'f(x)', W - 12, 22, css('--c1'), 15); text(x, 'المماس عند x₀', W - 12, 44, css('--c2'), 15); x.textAlign = 'left';
     let h = steps(['f(x)  = ' + MC.toStr(ast), "f'(x) = " + MC.toStr(d), "f''(x) = " + MC.toStr(d2)]);
-    if (isFinite(y0) && isFinite(m)) h += '<h3>المماس عند x₀ = ' + x0 + '</h3>' + steps(['f(' + x0 + ') = ' + f4(y0), "f'(" + x0 + ') = ' + f4(m) + '  (ميل المماس)', 'المعادلة: y − ' + f4(y0) + ' = ' + f4(m) + '(x − ' + x0 + ')', 'أي y = ' + f4(m) + 'x + ' + f4(y0 - m * x0)]);
+    if (isFinite(y0) && isFinite(m)) h += '<h3>المماس عند x₀ = ' + x0 + '</h3>' + steps(['f(' + x0 + ') = ' + f4(y0), "f'(" + x0 + ') = ' + f4(m) + '  (ميل المماس)', 'المعادلة: y − ' + f4(y0) + ' = ' + f4(m) + '(x − ' + x0 + ')', 'أي y = ' + f4(m) + 'x' + sg(y0 - m * x0)]);
     else h += '<p class="err">الدالة غير معرفة عند x₀ هذه.</p>';
     h += '<h3>النقط الحرجة في [' + f4(xmin) + ', ' + f4(xmax) + ']</h3>' + (cp.length ? steps(cp.map(p => "f'(x)=0 عند x = " + f4(p.x) + ' → ' + (p.kind === 'max' ? 'قيمة عظمى محلية' : p.kind === 'min' ? 'قيمة صغرى محلية' : 'نقطة حرجة') + ' = ' + f4(p.y))) : '<p>لا توجد.</p>');
     out.innerHTML = h;
