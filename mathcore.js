@@ -206,19 +206,20 @@
   // ---------- Related rates ----------
   function relatedRates(kind, p) {
     const r4 = v => +v.toFixed(4);
+    const par = v => (v < 0 ? '(' + v + ')' : '' + v);
     if (kind === 'ladder') {
       const { L, x, dx } = p; const y = Math.sqrt(L * L - x * x); const dy = -x / y * dx;
       return { value: r4(dy), unit: 'م/ث', steps: [
         'x² + y² = L²  (فيثاغورس، L = ' + L + ' ثابت)',
         'نفاضل بالنسبة للزمن: 2x·dx/dt + 2y·dy/dt = 0',
         'y = √(' + L + '² − ' + x + '²) = ' + r4(y),
-        'dy/dt = −(x/y)·dx/dt = −(' + x + '/' + r4(y) + ')×' + dx + ' = ' + r4(dy)] };
+        'dy/dt = −(x/y)·dx/dt = −(' + x + '/' + r4(y) + ')×' + par(dx) + ' = ' + r4(dy)] };
     }
-    if (kind === 'circle') { const { r, dr } = p; const v = 2 * Math.PI * r * dr; return { value: r4(v), unit: 'سم²/ث', steps: ['A = πr²', 'dA/dt = 2πr·dr/dt', 'dA/dt = 2π×' + r + '×' + dr + ' = ' + r4(v)] }; }
-    if (kind === 'sphere') { const { r, dr } = p; const v = 4 * Math.PI * r * r * dr; return { value: r4(v), unit: 'سم³/ث', steps: ['V = (4/3)πr³', 'dV/dt = 4πr²·dr/dt', 'dV/dt = 4π×' + r + '²×' + dr + ' = ' + r4(v)] }; }
+    if (kind === 'circle') { const { r, dr } = p; const v = 2 * Math.PI * r * dr; return { value: r4(v), unit: 'سم²/ث', steps: ['A = πr²', 'dA/dt = 2πr·dr/dt', 'dA/dt = 2π×' + r + '×' + par(dr) + ' = ' + r4(v)] }; }
+    if (kind === 'sphere') { const { r, dr } = p; const v = 4 * Math.PI * r * r * dr; return { value: r4(v), unit: 'سم³/ث', steps: ['V = (4/3)πr³', 'dV/dt = 4πr²·dr/dt', 'dV/dt = 4π×' + r + '²×' + par(dr) + ' = ' + r4(v)] }; }
     if (kind === 'cars') {
       const { x, y, dx, dy } = p; const s = Math.hypot(x, y); const ds = (x * dx + y * dy) / s;
-      return { value: r4(ds), unit: 'كم/س', steps: ['s² = x² + y²', '2s·ds/dt = 2x·dx/dt + 2y·dy/dt', 's = √(' + x + '² + ' + y + '²) = ' + r4(s), 'ds/dt = (x·dx/dt + y·dy/dt)/s = (' + x + '×' + dx + ' + ' + y + '×' + dy + ')/' + r4(s) + ' = ' + r4(ds)] };
+      return { value: r4(ds), unit: 'كم/س', steps: ['s² = x² + y²', '2s·ds/dt = 2x·dx/dt + 2y·dy/dt', 's = √(' + x + '² + ' + y + '²) = ' + r4(s), 'ds/dt = (x·dx/dt + y·dy/dt)/s = (' + x + '×' + par(dx) + ' + ' + y + '×' + par(dy) + ')/' + r4(s) + ' = ' + r4(ds)] };
     }
     throw new Error('unknown');
   }
